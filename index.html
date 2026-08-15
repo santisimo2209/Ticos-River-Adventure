@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tico's River Adventure</title>
+
+
+    <style>
+
+        /* =========================
+           CONFIGURACIÓN GENERAL
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #000;
+            color: white;
+            overflow: hidden;
+        }
+
+
+        /* =========================
+           FONDO
+        ========================= */
+
+        .background {
+
+            position: fixed;
+
+            inset: 0;
+
+            background-image:
+
+                linear-gradient(
+                    rgba(0, 0, 0, 0.78),
+                    rgba(0, 0, 0, 0.92)
+                ),
+
+                url("Cañonpacuare.jpg");
+
+            background-size: cover;
+
+            background-position: center;
+
+            filter: blur(2px);
+
+            transform: scale(1.05);
+
+            z-index: -2;
+        }
+
+
+        /* Efecto de iluminación */
+
+        .background::after {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+
+                radial-gradient(
+                    circle at center,
+                    rgba(255, 255, 255, 0.08),
+                    transparent 55%
+                );
+        }
+
+
+        /* =========================
+           BARRA DE NAVEGACIÓN
+        ========================= */
+
+        nav {
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            padding: 25px 5%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            z-index: 10;
+
+            background:
+
+                linear-gradient(
+                    rgba(0, 0, 0, 0.7),
+                    transparent
+                );
+
+            backdrop-filter: blur(6px);
+        }
+
+
+        /* Nombre pequeño de la empresa */
+
+        .nav-logo {
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            letter-spacing: 3px;
+
+            white-space: nowrap;
+        }
+
+
+        /* Links */
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 28px;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            justify-content: center;
+        }
+
+
+        .nav-links a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 11px;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            opacity: 0.7;
+
+            transition: 0.3s ease;
+        }
+
+
+        .nav-links a:hover {
+
+            opacity: 1;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================
+           PORTADA
+        ========================= */
+
+        .hero {
+
+            width: 100%;
+
+            height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            padding: 30px;
+        }
+
+
+        .content {
+
+            max-width: 1100px;
+
+            animation: aparecer 1.4s ease;
+        }
+
+
+        /* =========================
+           LOGO
+        ========================= */
+
+        .logo {
+
+            width: 175px;
+
+            max-width: 45vw;
+
+            height: auto;
+
+            margin-bottom: 30px;
+
+            filter: brightness(0) invert(1);
+
+            animation: logoEntrada 1.5s ease;
+        }
+
+
+        /* =========================
+           NOMBRE PRINCIPAL
+        ========================= */
+
+        h1 {
+
+            font-size: clamp(
+                50px,
+                8vw,
+                120px
+            );
+
+            line-height: 0.9;
+
+            letter-spacing: -5px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+        }
+
+
+        /* =========================
+           SUBTÍTULO
+        ========================= */
+
+        #subtitulo {
+
+            margin-top: 30px;
+
+            min-height: 30px;
+
+            font-size: clamp(
+                16px,
+                2vw,
+                24px
+            );
+
+            letter-spacing: 3px;
+
+            color: #d5d5d5;
+
+            transition:
+
+                opacity 0.3s ease,
+
+                transform 0.3s ease;
+        }
+
+
+        /* =========================
+           BOTONES
+        ========================= */
+
+        .buttons {
+
+            margin-top: 45px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .button {
+
+            display: inline-block;
+
+            padding: 14px 25px;
+
+            border:
+
+                1px solid
+                rgba(255, 255, 255, 0.35);
+
+            border-radius: 30px;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 11px;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            background:
+
+                rgba(255, 255, 255, 0.05);
+
+            backdrop-filter: blur(8px);
+
+            transition: 0.35s ease;
+        }
+
+
+        .button:hover {
+
+            background: white;
+
+            color: black;
+
+            border-color: white;
+
+            transform: translateY(-5px);
+        }
+
+
+        /* =========================
+           TEXTO INFERIOR
+        ========================= */
+
+        .bottom-text {
+
+            position: absolute;
+
+            bottom: 25px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            font-size: 10px;
+
+            letter-spacing: 4px;
+
+            color: #888;
+
+            text-transform: uppercase;
+
+            white-space: nowrap;
+
+            animation: pulsar 2.5s infinite;
+        }
+
+
+        /* =========================
+           ANIMACIONES
+        ========================= */
+
+        @keyframes aparecer {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(35px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        @keyframes logoEntrada {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    scale(0.8);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    scale(1);
+            }
+        }
+
+
+        @keyframes pulsar {
+
+            0%,
+            100% {
+
+                opacity: 0.4;
+            }
+
+            50% {
+
+                opacity: 1;
+            }
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            nav {
+
+                flex-direction: column;
+
+                gap: 15px;
+
+                padding-top: 20px;
+            }
+
+
+            .nav-links {
+
+                gap: 12px;
+            }
+
+
+            .nav-links a {
+
+                font-size: 9px;
+            }
+
+
+            .nav-logo {
+
+                font-size: 11px;
+            }
+
+
+            .logo {
+
+                width: 135px;
+
+                margin-bottom: 25px;
+            }
+
+
+            h1 {
+
+                letter-spacing: -3px;
+            }
+
+
+            #subtitulo {
+
+                font-size: 15px;
+
+                letter-spacing: 2px;
+            }
+
+
+            .button {
+
+                padding: 12px 18px;
+
+                font-size: 9px;
+            }
+
+
+            .bottom-text {
+
+                font-size: 8px;
+
+                letter-spacing: 2px;
+            }
+        }
+
+
+        @media (max-width: 450px) {
+
+            .nav-links {
+
+                gap: 8px;
+            }
+
+
+            .nav-links a {
+
+                font-size: 8px;
+
+                letter-spacing: 1px;
+            }
+
+
+            .logo {
+
+                width: 110px;
+            }
+
+
+            .buttons {
+
+                gap: 8px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         IMAGEN DE FONDO
+    ========================= -->
+
+    <div class="background"></div>
+
+
+    <!-- =========================
+         NAVEGACIÓN
+    ========================= -->
+
+    <nav>
+
+        <div class="nav-logo">
+
+            TICO'S RIVER ADVENTURE
+
+        </div>
+
+
+        <div class="nav-links">
+
+            <!-- IMPORTANTE:
+                 Los archivos NO llevan tilde -->
+
+            <a href="index.html">
+                Inicio
+            </a>
+
+            <a href="pagina1.html">
+                Historia
+            </a>
+
+            <a href="pagina2.html">
+                Galería
+            </a>
+
+            <a href="pagina3.html">
+                Información
+            </a>
+
+            <a href="pagina4.html">
+                Contacto
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         PORTADA PRINCIPAL
+    ========================= -->
+
+    <main class="hero">
+
+        <div class="content">
+
+
+            <!-- LOGO -->
+
+            
+
+
+            <!-- NOMBRE DE LA EMPRESA -->
+
+            <h1>
+
+                Tico's River<br>
+
+                Adventure
+
+            </h1>
+
+
+            <!-- SUBTÍTULO -->
+
+            <p id="subtitulo">
+
+                ¡Donde tu viaje empieza!
+
+            </p>
+
+
+            <!-- =========================
+                 BOTONES PRINCIPALES
+            ========================= -->
+
+            <div class="buttons">
+
+
+                <a
+                    href="pagina1.html"
+                    class="button"
+                >
+
+                    Historia
+
+                </a>
+
+
+                <a
+                    href="pagina2.html"
+                    class="button"
+                >
+
+                    Galería
+
+                </a>
+
+
+                <a
+                    href="pagina3.html"
+                    class="button"
+                >
+
+                    Información
+
+                </a>
+
+
+                <a
+                    href="pagina4.html"
+                    class="button"
+                >
+
+                    Contacto
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         TEXTO INFERIOR
+    ========================= -->
+
+    <div class="bottom-text">
+
+        COSTA RICA · NATURALEZA · AVENTURA
+
+    </div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+
+        /* =========================
+           IDIOMAS DEL SUBTÍTULO
+        ========================= */
+
+        const idiomas = [
+
+            "¡Donde tu viaje empieza!",
+
+            "Where your journey begins!",
+
+            "Onde sua aventura começa!",
+
+            "Dove inizia il tuo viaggio!",
+
+            "あなたの旅が始まる場所！",
+
+            "Wo deine Reise beginnt!"
+
+        ];
+
+
+        let posicion = 0;
+
+
+        const subtitulo =
+            document.getElementById(
+                "subtitulo"
+            );
+
+
+        /* =========================
+           CAMBIO DE IDIOMA
+           CADA 2 SEGUNDOS
+        ========================= */
+
+        setInterval(function () {
+
+
+            /* Desaparece */
+
+            subtitulo.style.opacity = "0";
+
+            subtitulo.style.transform =
+                "translateY(6px)";
+
+
+            setTimeout(function () {
+
+
+                /* Siguiente idioma */
+
+                posicion++;
+
+
+                if (
+                    posicion >=
+                    idiomas.length
+                ) {
+
+                    posicion = 0;
+
+                }
+
+
+                /* Cambia el texto */
+
+                subtitulo.textContent =
+                    idiomas[posicion];
+
+
+                /* Aparece */
+
+                subtitulo.style.opacity = "1";
+
+                subtitulo.style.transform =
+                    "translateY(0)";
+
+
+            }, 300);
+
+
+        }, 2000);
+
+
+    </script>
+
+
+</body>
+
+</html>
